@@ -1,0 +1,130 @@
+{
+  "name": "cloud-deploy",
+  "displayName": "Cloud Deploy - Kubernetes Deployment Manager",
+  "description": "Simplify microservice deployment to Kubernetes clusters with real-time pod logs, container shell access, and environment variable management directly from VS Code.",
+  "version": "1.0.0",
+  "publisher": "cloud-deploy",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Debuggers"
+  ],
+  "keywords": [
+    "kubernetes",
+    "k8s",
+    "cloud",
+    "deployment",
+    "microservices",
+    "docker",
+    "containers",
+    "devops"
+  ],
+  "icon": "media/icon.png",
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "cloudDeploy",
+          "title": "Cloud Deploy",
+          "icon": "media/cloud-deploy.svg"
+        }
+      ]
+    },
+    "views": {
+      "cloudDeploy": [
+        {
+          "type": "webview",
+          "id": "cloudDeploy.sidebar",
+          "name": "Cloud Deploy"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "cloudDeploy.authenticate",
+        "title": "Cloud Deploy: Authenticate with Cloud Provider"
+      },
+      {
+        "command": "cloudDeploy.deploy",
+        "title": "Cloud Deploy: Deploy Microservice"
+      },
+      {
+        "command": "cloudDeploy.viewLogs",
+        "title": "Cloud Deploy: View Pod Logs"
+      },
+      {
+        "command": "cloudDeploy.execShell",
+        "title": "Cloud Deploy: Execute Shell in Container"
+      },
+      {
+        "command": "cloudDeploy.manageEnvVars",
+        "title": "Cloud Deploy: Manage Environment Variables"
+      },
+      {
+        "command": "cloudDeploy.refreshPods",
+        "title": "Cloud Deploy: Refresh Pod List"
+      },
+      {
+        "command": "cloudDeploy.switchContext",
+        "title": "Cloud Deploy: Switch Kubernetes Context"
+      },
+      {
+        "command": "cloudDeploy.disconnect",
+        "title": "Cloud Deploy: Disconnect from Cluster"
+      }
+    ],
+    "configuration": {
+      "title": "Cloud Deploy",
+      "properties": {
+        "cloudDeploy.defaultNamespace": {
+          "type": "string",
+          "default": "default",
+          "description": "Default Kubernetes namespace to use"
+        },
+        "cloudDeploy.kubeconfigPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom path to kubeconfig file (uses default location if empty)"
+        },
+        "cloudDeploy.logTailLines": {
+          "type": "number",
+          "default": 500,
+          "description": "Number of log lines to fetch when viewing pod logs"
+        },
+        "cloudDeploy.autoRefreshInterval": {
+          "type": "number",
+          "default": 10000,
+          "description": "Auto-refresh interval for pod list in milliseconds (0 to disable)"
+        },
+        "cloudDeploy.defaultShell": {
+          "type": "string",
+          "default": "/bin/sh",
+          "enum": ["/bin/sh", "/bin/bash", "/bin/zsh"],
+          "description": "Default shell to use for container exec"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "@kubernetes/client-node": "^0.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  }
+}
